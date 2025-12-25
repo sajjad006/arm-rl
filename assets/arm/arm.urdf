@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="robotic_arm_assembly">
+
+  <!-- ================= BASE ================= -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0081 -0.0397 0.028"/>
+      <mass value="0.77"/>
+      <inertia ixx="0.00227" ixy="0.00032" ixz="0"
+               iyy="0.00071" iyz="0" izz="0.00258"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/base_link.STL"/>
+      </geometry>
+    </visual>
+
+    <!-- simplified collision -->
+    <collision>
+      <origin xyz="0 0 0.03"/>
+      <geometry>
+        <box size="0.18 0.18 0.06"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ================= ROTATING BASE ================= -->
+  <link name="rotating_base">
+    <inertial>
+      <origin xyz="0 -0.014 0.022"/>
+      <mass value="0.063"/>
+      <inertia ixx="0.00012" ixy="0" ixz="0"
+               iyy="0.00009" iyz="0" izz="0.00014"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/rotating_base.STL"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="rotating_base_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rotating_base"/>
+    <origin xyz="0 0 0.056"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="2.0"/>
+  </joint>
+
+  <!-- ================= SHOULDER ================= -->
+  <link name="shoulder">
+    <inertial>
+      <origin xyz="0 0.009 0.165"/>
+      <mass value="0.18"/>
+      <inertia ixx="0.0024" ixy="0" ixz="0"
+               iyy="0.0022" iyz="0" izz="0.00019"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/shoulder.STL"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <cylinder radius="0.04" length="0.25"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="rotating_base"/>
+    <child link="shoulder"/>
+    <origin xyz="0 0.025 0.056"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="60" velocity="2.0"/>
+  </joint>
+
+  <!-- ================= ELBOW ================= -->
+  <link name="elbow">
+    <inertial>
+      <origin xyz="0 0.255 0.076"/>
+      <mass value="0.36"/>
+      <inertia ixx="0.0033" ixy="0" ixz="0"
+               iyy="0.00052" iyz="0" izz="0.0029"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/elbow.STL"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <cylinder radius="0.04" length="0.30"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="shoulder"/>
+    <child link="elbow"/>
+    <origin xyz="0 0.044 0.316"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="60" velocity="2.0"/>
+  </joint>
+
+  <!-- ================= DIFFERENTIAL ================= -->
+  <link name="differential">
+    <inertial>
+      <origin xyz="0 0.026 0.001"/>
+      <mass value="0.17"/>
+      <inertia ixx="0.00013" ixy="0" ixz="0"
+               iyy="0.00027" iyz="0" izz="0.00031"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/differential.STL"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.08 0.08 0.04"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="differential_joint" type="revolute">
+    <parent link="elbow"/>
+    <child link="differential"/>
+    <origin xyz="0 0.41 0.125"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="40" velocity="2.0"/>
+  </joint>
+
+  <!-- ================= DIFFERENTIAL ROTATION ================= -->
+  <link name="differential_rotation">
+    <inertial>
+      <origin xyz="0 0.095 0.004"/>
+      <mass value="0.19"/>
+      <inertia ixx="0.00009" ixy="0" ixz="0"
+               iyy="0.00011" iyz="0" izz="0.00011"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/differential_rotation.STL"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.07 0.07 0.04"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="differential_rotation_joint" type="revolute">
+    <parent link="differential"/>
+    <child link="differential_rotation"/>
+    <origin xyz="0 0.01 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="40" velocity="2.0"/>
+  </joint>
+
+  <!-- ================= ACTUATOR 1 ================= -->
+  <link name="actuator1">
+    <inertial>
+      <origin xyz="-0.064 0.057 0.002"/>
+      <mass value="0.55"/>
+      <inertia ixx="0.00087" ixy="0" ixz="0"
+               iyy="0.00054" iyz="0" izz="0.00116"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/actuator1.STL"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.12 0.04 0.04"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="actuator1_joint" type="prismatic">
+    <parent link="differential_rotation"/>
+    <child link="actuator1"/>
+    <origin xyz="0 0.096 0.004"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.08" upper="0.0" effort="300" velocity="0.25"/>
+  </joint>
+
+  <!-- ================= ACTUATOR 2 ================= -->
+  <link name="actuator2">
+    <inertial>
+      <origin xyz="0.063 0.059 0.004"/>
+      <mass value="0.55"/>
+      <inertia ixx="0.00085" ixy="0" ixz="0"
+               iyy="0.00056" iyz="0" izz="0.00116"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <mesh filename="meshes/actuator2.STL"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.12 0.04 0.04"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="actuator2_joint" type="prismatic">
+    <parent link="differential_rotation"/>
+    <child link="actuator2"/>
+    <origin xyz="0 0.096 0.004"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.08" effort="300" velocity="0.25"/>
+  </joint>
+
+</robot>
