@@ -1,0 +1,9 @@
+- OS: Linux-6.8.0-87-generic-x86_64-with-glibc2.35 # 88~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Oct 14 14:03:14 UTC 2
+- Python: 3.10.12
+- Stable-Baselines3: 2.7.1
+- PyTorch: 2.9.0+cu128
+- GPU Enabled: False
+- Numpy: 2.2.6
+- Cloudpickle: 3.1.2
+- Gymnasium: 1.2.3
+- OpenAI Gym: 0.26.2
